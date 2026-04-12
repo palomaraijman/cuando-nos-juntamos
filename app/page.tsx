@@ -47,7 +47,7 @@ const C = {
 export default function App() {
   const [pantalla, setPantalla] = useState('login')
   const [tab, setTab] = useState('grupos')
-  const [usuario, setUsuario] = useState(null)
+  const [usuario, setUsuario] = useState<any>(null)
   const [nombre, setNombre] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -79,7 +79,7 @@ export default function App() {
     })
   }, [])
 
-  async function cargarGrupoDelUsuario(userId) {
+  async function cargarGrupoDelUsuario(userId: any) {
     const { data } = await supabase
       .from('miembros_grupo')
       .select('grupo_id, grupos(*)')
